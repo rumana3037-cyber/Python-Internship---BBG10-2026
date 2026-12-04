@@ -27,3 +27,5 @@ print("\n--- Task 3: Absolute Path ---")
 relative_path = Path("data/raw_data.txt")
 print("Relative Path:", relative_path)
 print("Absolute Path:", relative_path.resolve())
+
+#Task compeleted.

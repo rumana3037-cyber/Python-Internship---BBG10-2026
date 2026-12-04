@@ -22,3 +22,4 @@ topper_index = df_marks["Maths"].idxmax()
 topper_record = df_marks.loc[topper_index]
 print("\nMaths Topper Record:")
 print(topper_record)
+
