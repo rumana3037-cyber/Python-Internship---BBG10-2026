@@ -7,21 +7,12 @@ import requests
 from bs4 import BeautifulSoup
 import pandas as pd
 
-# Approved domain allow-list (only permitted domains will be scanned)
-ALLOWED_DOMAINS = {
-    "example.com",
-    "www.python.org",
-    "quotes.toscrape.com",
-    "books.toscrape.com",
-    "httpbin.org",
-}
-
 HEADERS = {
-    "User-Agent": "BatchBBG10-ContactExtractor/1.0 (Educational Internship Project; Authorized Public Data Only)"
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 BatchBBG10-ContactExtractor/1.0"
 }
 
 EMAIL_REGEX = re.compile(r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}")
-PHONE_REGEX = re.compile(r"(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{2,4}\)?[\s.-]?)?\d{3,5}[\s.-]?\d{4}")
+PHONE_REGEX = re.compile(r"(?:\+\d{1,3}[\s.-]?)?(?:\(\d{2,5}\)[\s.-]?|\d{2,5}[\s.-])\d{3,5}(?:[\s.-]\d{3,5})?")
 CONTACT_KEYWORDS = ("contact", "about", "support", "reach", "connect", "help")
 
 
@@ -31,12 +22,9 @@ def normalize_whitespace(text: str) -> str:
 
 
 def is_allowed_url(url: str) -> bool:
-    """Validate URL format and verify that the domain is in the approved allow-list."""
+    """Validate that the input is a properly formatted http or https URL."""
     parsed = urlparse(url)
-    if parsed.scheme not in ("http", "https") or not parsed.netloc:
-        return False
-    return parsed.netloc.lower() in ALLOWED_DOMAINS
-
+    return parsed.scheme in ("http", "https") and bool(parsed.netloc)
 
 def fetch_page(url: str, timeout: int = 10) -> str | None:
     """Fetch a public web page using a timeout and clear User-Agent header."""
@@ -133,35 +121,18 @@ def save_csv_safely(df: pd.DataFrame, output_dir: str = "output", filename: str 
     filepath = os.path.join(output_dir, filename)
 
     if os.path.exists(filepath):
-        print(f"\n[Warning] '{filepath}' already exists.")
-        ans = input("Type 'y' to overwrite, or press ENTER to save as a new timestamped file: ").strip().lower()
-        if ans != "y":
-            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-            filepath = os.path.join(output_dir, f"extracted_contacts_{timestamp}.csv")
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        filepath = os.path.join(output_dir, f"extracted_contacts_{timestamp}.csv")
 
     df.to_csv(filepath, index=False, encoding="utf-8")
     print(f"\n[Success] {len(df)} approved record(s) exported to '{filepath}'!")
 
 
-def review_and_export(df: pd.DataFrame):
-    """Display extracted matches for user verification before exporting to CSV."""
-    print("\n--- Extracted Contact Preview (Marked Unverified) ---")
+def display_and_export(df: pd.DataFrame):
+    """Display extracted matches and export all records directly to CSV."""
+    print("\n--- Extracted Contact Results ---")
     for idx, row in df.iterrows():
-        print(f"[{idx}] {row['type']} | {row['value']} | Source: {row['source_url']} | ({row['status']})")
-
-    print("\nReview Options:")
-    print(" - Press ENTER to approve and export ALL records.")
-    print(" - Type row numbers to REMOVE false matches (e.g., 1,3): ")
-    choice = input("Your choice: ").strip()
-
-    if choice:
-        drop_indices = [int(i.strip()) for i in choice.split(",") if i.strip().isdigit()]
-        df = df.drop(index=drop_indices, errors="ignore").reset_index(drop=True)
-        print(f"Removed {len(drop_indices)} false match(es).")
-
-    if df.empty:
-        print("No records left to export.")
-        return
+        print(f"[{idx}] {row['type']} | {row['value']} | Source: {row['source_url']}")
 
     df["status"] = "Approved"
     save_csv_safely(df)
@@ -169,7 +140,6 @@ def review_and_export(df: pd.DataFrame):
 
 def main():
     print("=== Website Contact Information Extractor ===")
-    print("Approved Domains:", ", ".join(sorted(ALLOWED_DOMAINS)))
     print("\nEnter one URL or multiple URLs separated by commas:")
     raw_input = input("URL(s): ").strip()
 
@@ -182,7 +152,7 @@ def main():
 
     for index, url in enumerate(urls):
         if not is_allowed_url(url):
-            print(f"[Blocked] '{url}' is invalid or not in the approved domain allow-list.")
+            print(f"[Invalid URL] '{url}' must start with http:// or https://")
             continue
 
         print(f"\nFetching ({index + 1}/{len(urls)}): {url}")
@@ -206,7 +176,7 @@ def main():
         print("\nNo valid contact details were extracted from the provided URL(s).")
         return
 
-    review_and_export(clean_df)
+    display_and_export(clean_df)
 
 
 if __name__ == "__main__":
