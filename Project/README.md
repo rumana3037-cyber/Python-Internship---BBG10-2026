@@ -5,11 +5,10 @@ The *Website Contact Information Extractor* is a Python CLI tool designed to ext
 
 ### Main Features
 - Accepts a single URL or a comma-separated list of approved web pages.
-- Enforces an explicit domain allow-list (ALLOWED_DOMAINS) to prevent unauthorized crawling.
+- Supports any valid public http:// or https:// website URL.
 - Resolves relative contact links (e.g., /contact) into full URLs using urllib.parse.
 - Normalizes whitespace and deduplicates repeated entries while preserving each distinct source_url.
-- Tags regex matches as Unverified for human review before exporting approved records to CSV without silently overwriting existing files.
-
+- Automatically deduplicates and exports extracted contacts to CSV.
 ---
 
 ## 2. Requirements

@@ -13,11 +13,11 @@ It can find email addresses, phone numbers, and contact-page links and export th
 It should collect only relevant public business information and respect site rules.
 
 ## Main features:
-    -Accept a user-provided website or a small approved list of pages.
+    -Accept any user-provided public website URL or comma-separated URLs.
     -Find visible email addresses, phone numbers, and contact-page links.
     -Normalize whitespace and remove duplicate results.
     -Keep the page URL where each item was found.
-    -Preview results and export selected records to CSV.
+    -Display extracted results and automatically export all records to CSV
 
 ## Other Features:
     -Domain Allow-List Validation: Automatically checks whether a submitted URL belongs to an approved domain scope before  
