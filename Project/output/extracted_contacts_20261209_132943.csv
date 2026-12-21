@@ -1,0 +1,28 @@
+type,value,source_url,status
+Contact Link,https://www.debian.org/contact#helping,https://www.debian.org/contact,Approved
+Email,debian-project@lists.debian.org,https://www.debian.org/contact,Approved
+Email,debian-user@lists.debian.org,https://www.debian.org/contact,Approved
+Email,debian-boot@lists.debian.org,https://www.debian.org/contact,Approved
+Email,press@debian.org,https://www.debian.org/contact,Approved
+Email,events@debian.org,https://www.debian.org/contact,Approved
+Email,debian-events-eu@lists.debian.org,https://www.debian.org/contact,Approved
+Email,mirrors@debian.org,https://www.debian.org/contact,Approved
+Email,security@debian.org,https://www.debian.org/contact,Approved
+Email,debian-devel@lists.debian.org,https://www.debian.org/contact,Approved
+Email,debian-www@lists.debian.org,https://www.debian.org/contact,Approved
+Email,listmaster@lists.debian.org,https://www.debian.org/contact,Approved
+Email,owner@bugs.debian.org,https://www.debian.org/contact,Approved
+Email,community@debian.org,https://www.debian.org/contact,Approved
+Phone,1997-2026,https://www.debian.org/contact,Approved
+Contact Link,https://www.iana.org/about,https://www.iana.org/contact,Approved
+Contact Link,https://www.iana.org/help/abuse,https://www.iana.org/contact,Approved
+Email,iana@iana.org,https://www.iana.org/contact,Approved
+Contact Link,https://www.iana.org/about/organization,https://www.iana.org/contact,Approved
+Contact Link,https://www.iana.org/about/governance,https://www.iana.org/contact,Approved
+Contact Link,https://www.iana.org/about/oversight,https://www.iana.org/contact,Approved
+Contact Link,https://www.iana.org/about/planning,https://www.iana.org/contact,Approved
+Contact Link,https://www.iana.org/about/excellence,https://www.iana.org/contact,Approved
+Contact Link,https://www.iana.org/about/audits,https://www.iana.org/contact,Approved
+Contact Link,https://www.iana.org/contact,https://www.iana.org/contact,Approved
+Phone,+1-424-254-5300,https://www.iana.org/contact,Approved
+Phone,+1-424-254-5033,https://www.iana.org/contact,Approved
